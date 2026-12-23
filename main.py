@@ -1526,7 +1526,16 @@ f"Here are the user's saved memories: {memory_context}. "
 
         return {"reply": reply}
 
+    except urllib.error.HTTPError as e:
+        error_body = e.read().decode("utf-8", errors="replace")
+        print("AI API ERROR:", e.code, error_body)
+        raise HTTPException(
+            status_code=500,
+            detail=f"AI API Error {e.code}: {error_body[:1000]}"
+        )
+
     except Exception as e:
+        print("CHAT ERROR:", repr(e))
         raise HTTPException(status_code=500, detail=str(e))
 
 
