@@ -1,4 +1,8 @@
 // FRIDAY AI - Voice Assistant
+const API_BASE_URL = window.location.protocol === "file:"
+    ? "http://127.0.0.1:8000"
+    : window.location.origin;
+
 
 const voiceButton = document.querySelector(".voice-button");
 
@@ -129,7 +133,7 @@ if (
     loadSearchHistory();
 }
     try {
-        const response = await fetch("http://127.0.0.1:8000/chat", {
+        const response = await fetch(`${API_BASE_URL}/chat`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -235,7 +239,7 @@ async function loadMemories() {
     memoryList.textContent = "Loading memories...";
 
     try {
-        const response = await fetch("http://127.0.0.1:8000/memory");
+        const response = await fetch(`${API_BASE_URL}/memory`);
 
         if (!response.ok) {
             throw new Error("Could not load memories");
@@ -276,7 +280,7 @@ editButton.addEventListener("click", async () => {
 
     try {
         const response = await fetch(
-            `http://127.0.0.1:8000/memory/${encodeURIComponent(memory.key)}`,
+            `${API_BASE_URL}/memory/${encodeURIComponent(memory.key)}`,
             {
                 method: "PUT",
                 headers: {
@@ -309,7 +313,7 @@ deleteButton.addEventListener("click", async () => {
 
     try {
         const response = await fetch(
-            `http://127.0.0.1:8000/memory/${encodeURIComponent(memory.key)}`,
+            `${API_BASE_URL}/memory/${encodeURIComponent(memory.key)}`,
             { method: "DELETE" }
         );
 
@@ -384,7 +388,7 @@ saveMemoryButton.addEventListener("click", async () => {
     }
 
     try {
-        const response = await fetch("http://127.0.0.1:8000/memory", {
+        const response = await fetch(`${API_BASE_URL}/memory`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -425,7 +429,7 @@ const notifiedReminders = new Set();
 async function checkFridayNotifications() {
     try {
         const response = await fetch(
-            "http://127.0.0.1:8000/reminders/due?session_id=alan-friday-session"
+            `${API_BASE_URL}/reminders/due?session_id=alan-friday-session`
         );
 
         if (!response.ok) return;
@@ -480,7 +484,7 @@ function formatReminderDate(dateString) {
 async function loadPlannerReminders() {
     try {
         const response = await fetch(
-            "http://127.0.0.1:8000/reminders?session_id=alan-friday-session"
+            `${API_BASE_URL}/reminders?session_id=alan-friday-session`
         );
 
         if (!response.ok) throw new Error("Could not load reminders");
@@ -531,7 +535,7 @@ if (addReminderButton) {
         }
 
         try {
-            const response = await fetch("http://127.0.0.1:8000/reminders", {
+            const response = await fetch(`${API_BASE_URL}/reminders`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
@@ -565,7 +569,7 @@ if (addReminderButton) {
 async function deletePlannerReminder(id) {
     try {
         const response = await fetch(
-            `http://127.0.0.1:8000/reminders/${id}?session_id=alan-friday-session`,
+            `${API_BASE_URL}/reminders/${id}?session_id=alan-friday-session`,
             { method: "DELETE" }
         );
 
@@ -587,7 +591,7 @@ const taskList = document.getElementById("taskList");
 async function loadTasks() {
     try {
         const response = await fetch(
-            "http://127.0.0.1:8000/tasks?session_id=alan-friday-session"
+            `${API_BASE_URL}/tasks?session_id=alan-friday-session`
         );
 
         const data = await response.json();
@@ -632,7 +636,7 @@ if (addTaskButton) {
             return;
         }
 
-        const response = await fetch("http://127.0.0.1:8000/tasks", {
+        const response = await fetch(`${API_BASE_URL}/tasks`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -656,7 +660,7 @@ if (addTaskButton) {
 
 async function completePlannerTask(id) {
     const response = await fetch(
-        `http://127.0.0.1:8000/tasks/${id}/complete?session_id=alan-friday-session`,
+        `${API_BASE_URL}/tasks/${id}/complete?session_id=alan-friday-session`,
         { method: "PUT" }
     );
 
@@ -666,7 +670,7 @@ async function completePlannerTask(id) {
 
 async function deletePlannerTask(id) {
     const response = await fetch(
-        `http://127.0.0.1:8000/tasks/${id}?session_id=alan-friday-session`,
+        `${API_BASE_URL}/tasks/${id}?session_id=alan-friday-session`,
         { method: "DELETE" }
     );
 
@@ -870,7 +874,7 @@ async function loadSubjects() {
 
     try {
 
-        const response = await fetch("http://127.0.0.1:8000/subjects");
+        const response = await fetch(`${API_BASE_URL}/subjects`);
 
         const data = await response.json();
         const marksSubject = document.getElementById("marksSubject");
@@ -926,7 +930,7 @@ data.subjects.forEach(subject => {
         if (!newName || !newName.trim()) return;
 
         const response = await fetch(
-            `http://127.0.0.1:8000/subjects/${subject.id}`,
+            `${API_BASE_URL}/subjects/${subject.id}`,
             {
                 method: "PUT",
                 headers: {
@@ -952,7 +956,7 @@ data.subjects.forEach(subject => {
         if (!confirm("Delete this subject?")) return;
 
         const response = await fetch(
-            `http://127.0.0.1:8000/subjects/${subject.id}`,
+            `${API_BASE_URL}/subjects/${subject.id}`,
             { method: "DELETE" }
         );
 
@@ -988,7 +992,7 @@ addSubjectButton.addEventListener("click", async () => {
 
     try {
 
-        const response = await fetch("http://127.0.0.1:8000/subjects", {
+        const response = await fetch(`${API_BASE_URL}/subjects`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -1027,7 +1031,7 @@ async function loadMarks() {
 
     try {
 
-        const response = await fetch("http://127.0.0.1:8000/marks");
+        const response = await fetch(`${API_BASE_URL}/marks`);
         const data = await response.json();
         
         const marksList = document.getElementById("marksList");
@@ -1095,7 +1099,7 @@ addMarksButton.addEventListener("click", async () => {
 
     try {
 
-        const response = await fetch("http://127.0.0.1:8000/marks", {
+        const response = await fetch(`${API_BASE_URL}/marks`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -1163,7 +1167,7 @@ uploadMaterialButton.addEventListener("click", async (event) => {
     try {
 
         const response = await fetch(
-            "http://127.0.0.1:8000/study-materials/upload",
+            `${API_BASE_URL}/study-materials/upload`,
             {
                 method: "POST",
                 body: formData
@@ -1199,7 +1203,7 @@ async function loadMaterials() {
     try {
 
         const response = await fetch(
-            "http://127.0.0.1:8000/study-materials"
+            `${API_BASE_URL}/study-materials`
         );
 
         const data = await response.json();
@@ -1232,7 +1236,7 @@ async function loadMaterials() {
             downloadButton.addEventListener("click", () => {
 
                 window.open(
-                    `http://127.0.0.1:8000/study-materials/${material.id}/download`,
+                    `${API_BASE_URL}/study-materials/${material.id}/download`,
                     "_blank"
                 );
 
@@ -1246,7 +1250,7 @@ async function loadMaterials() {
                 if (!confirm("Delete this study material?")) return;
 
                 const deleteResponse = await fetch(
-                    `http://127.0.0.1:8000/study-materials/${material.id}`,
+                    `${API_BASE_URL}/study-materials/${material.id}`,
                     { method: "DELETE" }
                 );
 
@@ -1292,7 +1296,7 @@ async function loadLatestNews(category = "general") {
 
     try {
         const response = await fetch(
-            `http://127.0.0.1:8000/news?category=${encodeURIComponent(category)}`
+            `${API_BASE_URL}/news?category=${encodeURIComponent(category)}`
         );
 
         if (!response.ok) {
@@ -1475,7 +1479,7 @@ if (saveProjectBtn) {
         }
 
         try {
-            const response = await fetch("http://127.0.0.1:8000/projects", {
+            const response = await fetch(`${API_BASE_URL}/projects`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
@@ -1512,7 +1516,7 @@ if (saveProjectBtn) {
 async function loadProjects() {
 
     try {
-        const response = await fetch("http://127.0.0.1:8000/projects");
+        const response = await fetch(`${API_BASE_URL}/projects`);
 
         const data = await response.json();
 
@@ -1573,7 +1577,7 @@ async function loadProjects() {
 
     try {
         const response = await fetch(
-            `http://127.0.0.1:8000/projects/${project.id}`,
+            `${API_BASE_URL}/projects/${project.id}`,
             {
                 method: "DELETE"
             }

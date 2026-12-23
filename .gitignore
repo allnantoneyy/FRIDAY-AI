@@ -20,3 +20,5 @@ study_materials/
 
 # macOS system files
 .DS_Store
+main.py.backup
+main_backup_before_gemini.py

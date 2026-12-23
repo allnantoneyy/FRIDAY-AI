@@ -1342,102 +1342,6 @@ def chat(request: ChatRequest):
 
                 return {"reply": reply}
 
-            # FRIDAY WEATHER DETECTION
-            weather_triggers = [
-                "weather",
-                "temperature",
-                "how hot is it",
-                "how cold is it"
-            ]
-
-            if any(trigger in request.message.lower() for trigger in weather_triggers):
-
-                city = request.message.lower()
-
-                remove_phrases = [
-                    "what is the weather in",
-                    "what's the weather in",
-                    "what is weather in",
-                    "weather in",
-                    "weather at",
-                    "temperature in",
-                    "temperature at",
-                    "what is the temperature in",
-                    "what's the temperature in",
-                    "how hot is it in",
-                    "how cold is it in"
-                ]
-
-                for phrase in remove_phrases:
-                    city = city.replace(phrase, "")
-
-                city = city.strip(" ?.!,")
-
-                if not city:
-                    reply = "Which city or location's weather would you like to know?"
-                else:
-                    reply = get_weather(city)
-
-                conn.execute(
-                    "INSERT INTO messages (session_id, role, content) VALUES (?, ?, ?)",
-                    (request.session_id, "user", request.message)
-                )
-
-                conn.execute(
-                    "INSERT INTO messages (session_id, role, content) VALUES (?, ?, ?)",
-                    (request.session_id, "assistant", reply)
-                )
-
-                return {"reply": reply}
-
-            # FRIDAY WEATHER DETECTION
-            weather_triggers = [
-                "weather",
-                "temperature",
-                "how hot is it",
-                "how cold is it"
-            ]
-
-            if any(trigger in request.message.lower() for trigger in weather_triggers):
-
-                city = request.message.lower()
-
-                remove_phrases = [
-                    "what is the weather in",
-                    "what's the weather in",
-                    "what is weather in",
-                    "weather in",
-                    "weather at",
-                    "temperature in",
-                    "temperature at",
-                    "what is the temperature in",
-                    "what's the temperature in",
-                    "how hot is it in",
-                    "how cold is it in"
-                ]
-
-                for phrase in remove_phrases:
-                    city = city.replace(phrase, "")
-
-                city = city.strip(" ?.!,")
-
-                if not city:
-                    reply = "Which city or location's weather would you like to know?"
-                else:
-                    reply = get_weather(city)
-
-                conn.execute(
-                    "INSERT INTO messages (session_id, role, content) VALUES (?, ?, ?)",
-                    (request.session_id, "user", request.message)
-                )
-
-                conn.execute(
-                    "INSERT INTO messages (session_id, role, content) VALUES (?, ?, ?)",
-                    (request.session_id, "assistant", reply)
-                )
-
-                return {"reply": reply}
-
 
 
             # Retrieve personal memories
@@ -1491,7 +1395,10 @@ def chat(request: ChatRequest):
     "content": (
     "You are FRIDAY, a smart personal AI assistant "
     "created by Alan Antoney. "
-
+    "PERSONAL MEMORY: "
+f"Here are the user's saved memories: {memory_context}. "
+"Use these memories when relevant. "
+"Never claim a memory is unavailable if it is listed here. "
     "LANGUAGE RULES: "
     "Understand Malayalam, Manglish (Malayalam written "
     "using English letters), and English. "
@@ -1534,23 +1441,79 @@ def chat(request: ChatRequest):
             })
             
 
-            data = {
-                "model": "qwen2.5:1.5b",
-                "messages": messages,
-                "stream": False
-            }
+            
+            # Select AI provider: Ollama locally, Gemini on Render
+            provider = os.getenv("AI_PROVIDER", "ollama").lower()
 
-            req = urllib.request.Request(
-                "http://127.0.0.1:11434/api/chat",
-                data=json.dumps(data).encode("utf-8"),
-                headers={"Content-Type": "application/json"},
-                method="POST"
-            )
+            if provider == "gemini":
+                api_key = os.getenv("GEMINI_API_KEY")
 
-            with urllib.request.urlopen(req, timeout=120) as response:
-                result = json.loads(response.read().decode("utf-8"))
+                if not api_key:
+                    raise ValueError("GEMINI_API_KEY is not configured.")
 
-            reply = result["message"]["content"]
+                gemini_contents = []
+
+                for item in messages[1:]:
+                    gemini_role = (
+                        "model" if item["role"] == "assistant" else "user"
+                    )
+
+                    gemini_contents.append({
+                        "role": gemini_role,
+                        "parts": [{"text": item["content"]}]
+                    })
+
+                gemini_data = {
+                    "systemInstruction": {
+                        "parts": [{"text": messages[0]["content"]}]
+                    },
+                    "contents": gemini_contents,
+                    "generationConfig": {
+                        "maxOutputTokens": 1024
+                    }
+                }
+
+                gemini_url = (
+                    "https://generativelanguage.googleapis.com/v1beta/"
+                    "models/gemini-3.8-flash:generateContent"
+                )
+
+                req = urllib.request.Request(
+                    gemini_url,
+                    data=json.dumps(gemini_data).encode("utf-8"),
+                    headers={
+                        "Content-Type": "application/json",
+                        "x-goog-api-key": api_key
+                    },
+                    method="POST"
+                )
+
+                with urllib.request.urlopen(req, timeout=120) as response:
+                    result = json.loads(response.read().decode("utf-8"))
+
+                reply = "".join(
+                    part.get("text", "")
+                    for part in result["candidates"][0]["content"]["parts"]
+                )
+
+            else:
+                data = {
+                    "model": "qwen2.5:1.5b",
+                    "messages": messages,
+                    "stream": False
+                }
+
+                req = urllib.request.Request(
+                    "http://127.0.0.1:11434/api/chat",
+                    data=json.dumps(data).encode("utf-8"),
+                    headers={"Content-Type": "application/json"},
+                    method="POST"
+                )
+
+                with urllib.request.urlopen(req, timeout=120) as response:
+                    result = json.loads(response.read().decode("utf-8"))
+
+                reply = result["message"]["content"]
 
             conn.execute(
                 "INSERT INTO messages (session_id, role, content) VALUES (?, ?, ?)",
@@ -1567,10 +1530,3 @@ def chat(request: ChatRequest):
         raise HTTPException(status_code=500, detail=str(e))
 
 
-  
-            
-
-        return {"reply": reply}
-
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
