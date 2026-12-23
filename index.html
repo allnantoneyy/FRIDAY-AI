@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FRIDAY — Your PERSONAL AI Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">F</div>
+                <h2>FRIDAY</h2>
+            </div>
+
+            <button class="new-chat">+ New Conversation</button>
+
+            <div class="menu-section">
+                <p class="menu-label">WORKSPACE</p>
+                
+                <div class="menu-item" id="conversationsMenu">◉ Conversations</div>
+                <div class="menu-item" id="memoryMenu">◇ Memory</div>
+                <div class="menu-item" id="projectsMenu">⌘ Projects</div>
+            </div>
+
+            <div class="menu-section">
+                <p class="menu-label">PERSONAL</p>
+                <div class="menu-item" id="remindersMenu">◷ Reminders</div>
+                <div class="menu-item" id="pinnedTasksMenu">✦ Pinned Tasks</div>
+                <div class="menu-item" id="searchHistoryMenu">⌕ Recent Searches</div>
+                <div class="menu-item" id="latestNewsMenu">◉ Latest News</div>
+                <div class="menu-item" id="studyPlannerMenu">📚 Study Planner</div>
+                <div class="menu-item">⚙ Settings</div>
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="profile">
+                    <div class="avatar">A</div>
+                    <div>
+                        <strong>My Workspace</strong>
+                        <small>Personal Assistant</small>
+                    </div>
+                </div>
+            </div>
+
+        </aside>
+
+     
+<!-- Main Content -->
+<main class="main-content">
+
+    <!-- TOP HEADER -->
+    <header class="topbar">
+        <div>
+            <span class="breadcrumb">WORKSPACE / OVERVIEW</span>
+            <h2 class="dashboard-title">Dashboard</h2>
+        </div>
+
+        <div class="status">
+            <span class="status-dot"></span>
+            SYSTEM ONLINE
+        </div>
+    </header>
+
+    <!-- WELCOME -->
+    <section class="welcome">
+        <p class="eyebrow">YOUR PERSONAL AI COMPANION</p>
+        <h1>Good to see you<span>.</span></h1>
+        <p class="subtitle">I'm FRIDAY. Ready when you are.</p>
+    </section>
+
+    <!-- MAIN DASHBOARD GRID -->
+    <section class="dashboard-grid">
+
+        <!-- AI ASSISTANT -->
+        <div class="dashboard-card ai-dashboard-card">
+
+            <div class="card-topline">
+                <span>PERSONAL AI</span>
+                <span class="live-indicator">● LIVE</span>
+            </div>
+
+            <div class="assistant-area">
+
+                <div class="orb-container">
+                    <div class="orb-glow"></div>
+                    <div class="orb">
+                        <div class="orb-inner"></div>
+                    </div>
+                </div>
+
+                <h2>I'm listening.</h2>
+
+                <p class="assistant-hint">
+                    Your intelligent assistant is ready.
+                </p>
+
+                <button class="voice-button">
+                    <span>🎙</span>
+                    Start a conversation
+                </button>
+
+                <p class="voice-caption">
+                    VOICE ASSISTANT · READY
+                </p>
+
+            </div>
+        </div>
+
+        <!-- CHAT -->
+        <div class="dashboard-card chat-dashboard-card">
+
+            <div class="chat-heading">
+                <div>
+                    <span class="card-label">YOUR AI COMPANION</span>
+                    <h3>Chat with FRIDAY</h3>
+                    <p>Your personal AI conversation</p>
+                </div>
+
+                <span class="chat-online">● ONLINE</span>
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+                <div class="chat-message friday-message">
+                    Hey! I'm FRIDAY. What's on your mind?
+                </div>
+            </div>
+
+            <div class="chat-input-area">
+
+                <input
+                    type="text"
+                    id="chatInput"
+                    placeholder="Message FRIDAY..."
+                    autocomplete="off"
+                >
+
+                <button id="sendButton" type="button">➤</button>
+
+            </div>
+        </div>
+
+    </section>
+
+    
+
+<!-- QUICK ACTIONS -->
+
+<section class="quick-actions">
+
+    <div class="section-heading">
+        <div>
+            <span class="card-label">YOUR WORKSPACE</span>
+            <h3>Quick actions</h3>
+        </div>
+        <span>WHAT CAN I HELP WITH?</span>
+    </div>
+
+    <div class="action-grid">
+
+        <div class="action-card" id="codeAction">
+            <span>⌘</span>
+            <h4>Code with me</h4>
+            <p>Build something amazing.</p>
+        </div>
+
+        <div class="action-card" id="studyAction">
+            <span>✧</span>
+            <h4>Study assistant</h4>
+            <p>Learn smarter every day.</p>
+        </div>
+
+        <div class="action-card" id="reminderAction">
+            <span>◷</span>
+            <h4>Reminders</h4>
+            <p>Never miss an important moment.</p>
+        </div>
+
+        <div class="action-card" id="careerAction">
+            <span>↗</span>
+            <h4>Career guide</h4>
+            <p>Plan your next move.</p>
+        </div>
+        <div class="action-card" id="projectsAction">
+            <span>📁</span>
+            <h4>Projects</h4>
+            <p>Build and manage your ideas.</p>
+        </div>
+
+    </div>
+
+</section>
+<!-- PROJECTS DASHBOARD -->
+
+<!-- PROJECTS DASHBOARD -->
+
+<section id="projectsDashboard" style="display: none;">
+
+    <div class="section-heading">
+        <div>
+            <span class="card-label">YOUR WORKSPACE</span>
+            <h3>My Projects</h3>
+        </div>
+        <span>BUILD SOMETHING AMAZING</span>
+    </div>
+
+    <!-- PROJECTS OVERVIEW -->
+
+    <div class="projects-overview">
+
+        <div class="projects-stats">
+
+            <div class="project-stat-card">
+                <span>📁</span>
+                <h3 id="totalProjects">0</h3>
+                <p>Total Projects</p>
+            </div>
+
+            <div class="project-stat-card">
+                <span>⚡</span>
+                <h3 id="activeProjects">0</h3>
+                <p>Active Projects</p>
+            </div>
+
+            <div class="project-stat-card">
+                <span>✓</span>
+                <h3 id="completedProjects">0</h3>
+                <p>Completed Projects</p>
+            </div>
+
+        </div>
+
+        <div class="projects-toolbar">
+            <div>
+                <h3>Your Projects</h3>
+                <p>Manage everything you're building.</p>
+            </div>
+
+            <button id="addProjectBtn">+ New Project</button>
+        </div>
+        <!-- NEW PROJECT FORM -->
+
+<div class="project-form" id="projectForm" style="display: none;">
+
+    <h3>Create New Project</h3>
+
+    <input
+        type="text"
+        id="projectName"
+        placeholder="Project name"
+    >
+
+    <textarea
+        id="projectDescription"
+        placeholder="Describe your project..."
+        rows="3"
+    ></textarea>
+
+    <input
+        type="date"
+        id="projectDeadline"
+    >
+
+    <div class="project-form-actions">
+        <button id="saveProjectBtn">Create Project</button>
+        <button id="cancelProjectBtn">Cancel</button>
+    </div>
+
+</div>
+
+        <div class="projects-grid" id="projectsGrid">
+
+            <div class="projects-empty">
+                <span>📂</span>
+                <h3>No projects yet</h3>
+                <p>Create your first project and start building something amazing.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+   
+<!-- =====================================
+     FRIDAY FUTURISTIC REMINDERS
+===================================== -->
+
+<section class="planner-dashboard futuristic-dashboard"
+         id="remindersDashboard"
+         style="display:none;">
+
+    <div class="future-header">
+        <div>
+            <span class="future-eyebrow">PERSONAL SYSTEM / 01</span>
+            <h1>REMINDER<span>_</span>CORE</h1>
+            <p>Your time. Your priorities. Always connected.</p>
+        </div>
+        <div class="system-status">
+            <span class="status-dot"></span>
+            SYSTEM ACTIVE
+        </div>
+    </div>
+
+    <div class="future-stat-grid">
+        <div class="future-stat-card">
+            <span>01 / TOTAL REMINDERS</span>
+            <h2 id="reminderCount">0</h2>
+            <p>Stored notifications</p>
+        </div>
+        <div class="future-stat-card">
+            <span>02 / SYSTEM STATUS</span>
+            <h2>ONLINE</h2>
+            <p>Reminder monitoring active</p>
+        </div>
+    </div>
+
+    <div class="future-content-grid">
+
+        <div class="future-panel future-form-panel">
+            <span class="future-label">NEW NOTIFICATION</span>
+            <h2>Create Reminder<span>_</span></h2>
+            <p>Schedule something important.</p>
+
+            <label>REMINDER MESSAGE</label>
+            <input type="text"
+                   id="reminderText"
+                   placeholder="Enter your reminder...">
+
+            <label>DATE & TIME</label>
+            <input type="datetime-local" id="reminderTime">
+
+            <button id="addReminderButton" class="future-primary-button">
+                + INITIALIZE REMINDER
+            </button>
+        </div>
+
+        <div class="future-panel future-list-panel">
+            <div class="future-panel-heading">
+                <div>
+                    <span class="future-label">SCHEDULE DATABASE</span>
+                    <h2>My Reminders</h2>
+                </div>
+                <span class="future-counter">LIVE</span>
+            </div>
+
+            <div id="reminderList" class="future-item-list">
+                <p>Loading reminders...</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- =====================================
+     FRIDAY FUTURISTIC PINNED TASKS
+===================================== -->
+
+<section class="planner-dashboard futuristic-dashboard"
+         id="pinnedTasksDashboard"
+         style="display:none;">
+
+    <div class="future-header">
+        <div>
+            <span class="future-eyebrow">PERSONAL SYSTEM / 02</span>
+            <h1>TASK<span>_</span>COMMAND</h1>
+            <p>Your mission control for everyday priorities.</p>
+        </div>
+        <div class="system-status">
+            <span class="status-dot"></span>
+            SYSTEM ACTIVE
+        </div>
+    </div>
+
+    <div class="future-panel future-form-panel task-create-panel">
+        <span class="future-label">MISSION INITIALIZATION</span>
+        <h2>Create New Task<span>_</span></h2>
+        <p>Set your next objective.</p>
+
+        <div class="future-task-input">
+            <input type="text"
+                   id="taskTitle"
+                   placeholder="Enter your next task...">
+
+            <button id="addTaskButton" class="future-primary-button">
+                + ADD TASK
+            </button>
+        </div>
+    </div>
+
+    <div class="future-panel future-list-panel future-task-list-panel">
+        <div class="future-panel-heading">
+            <div>
+                <span class="future-label">PRIORITY DATABASE</span>
+                <h2>Active Missions</h2>
+            </div>
+            <span class="future-counter">LIVE</span>
+        </div>
+
+        <div id="taskList" class="future-item-list">
+            <p>Loading tasks...</p>
+        </div>
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     FRIDAY FUTURISTIC MEMORY
+===================================== -->
+
+<div id="addMemoryForm"
+     class="future-memory-form"
+     style="display:none;">
+
+    <span class="future-label">MEMORY INPUT PROTOCOL</span>
+    <h2>Store New Memory<span>_</span></h2>
+
+    <label>MEMORY KEY</label>
+    <input type="text"
+           id="newMemoryKey"
+           placeholder="Example: girlfriend">
+
+    <label>MEMORY VALUE</label>
+    <input type="text"
+           id="newMemoryValue"
+           placeholder="Example: Kitty">
+
+    <div class="future-memory-actions">
+        <button id="saveMemory" class="future-primary-button">
+            SAVE MEMORY
+        </button>
+        <button id="cancelMemory" class="future-secondary-button">
+            CANCEL
+        </button>
+    </div>
+</div>
+
+
+<section class="memory-dashboard futuristic-dashboard"
+         id="memoryDashboard"
+         style="display:none;">
+
+    <div class="future-header">
+        <div>
+            <span class="future-eyebrow">PERSONAL SYSTEM / 03</span>
+            <h1>NEURAL<span>_</span>MEMORY</h1>
+            <p>Your personal knowledge, securely organized.</p>
+        </div>
+
+        <div class="future-memory-header-actions">
+            <button id="refreshMemory" class="future-secondary-button">
+                ↻ REFRESH
+            </button>
+            <button id="addMemory" class="future-primary-button">
+                + NEW MEMORY
+            </button>
+        </div>
+    </div>
+
+    <div class="future-stat-grid">
+        <div class="future-stat-card">
+            <span>01 / MEMORY STORAGE</span>
+            <h2 id="memoryCount">0</h2>
+            <p>Stored personal memories</p>
+        </div>
+
+        <div class="future-stat-card">
+            <span>02 / NEURAL STATUS</span>
+            <h2>ACTIVE</h2>
+            <p>Memory system connected</p>
+        </div>
+    </div>
+
+    <div class="future-panel future-memory-list-panel">
+        <div class="future-panel-heading">
+            <div>
+                <span class="future-label">PERSONAL KNOWLEDGE DATABASE</span>
+                <h2>Stored Memories</h2>
+            </div>
+            <span class="future-counter">DATABASE LIVE</span>
+        </div>
+
+        <div id="memoryList" class="future-memory-grid">
+            <p>Loading memories...</p>
+        </div>
+    </div>
+
+</section>
+<!-- FRIDAY LATEST NEWS DASHBOARD -->
+
+<section class="planner-dashboard futuristic-dashboard"
+         id="latestNewsDashboard"
+         style="display: none;">
+
+    <div class="future-header">
+        <div>
+            <span class="future-eyebrow">PERSONAL SYSTEM / 05</span>
+            <h1>LATEST<span>_</span>NEWS</h1>
+            <p>Your daily world, technology and sports updates.</p>
+        </div>
+
+        <div class="system-status">
+            <span class="status-dot"></span>
+            NEWS ACTIVE
+        </div>
+    </div>
+
+    <div class="future-panel future-list-panel">
+
+        <div class="future-panel-heading">
+            <div>
+                <span class="future-label">GLOBAL NEWS NETWORK</span>
+                <h2>Top Stories</h2>
+            </div>
+
+            <button id="refreshNewsButton"
+                    class="future-secondary-button">
+                ↻ REFRESH NEWS
+            </button>
+        </div>
+
+        <div id="newsCategoryButtons">
+            <button class="news-category active" data-category="general">All</button>
+            <button class="news-category" data-category="technology">Technology</button>
+            <button class="news-category" data-category="sports">Sports</button>
+            <button class="news-category" data-category="business">Business</button>
+            <button class="news-category" data-category="science">Science</button>
+        </div>
+
+        <div id="latestNewsList" class="future-item-list">
+            <p>News will appear here.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- STUDY PLANNER DASHBOARD -->
+
+<!-- FRIDAY RECENT SEARCH HISTORY -->
+
+<section class="planner-dashboard futuristic-dashboard"
+         id="searchHistoryDashboard"
+         style="display: none;">
+
+    <div class="future-header">
+        <div>
+            <span class="future-eyebrow">PERSONAL SYSTEM / 04</span>
+            <h1>SEARCH<span>_</span>HISTORY</h1>
+            <p>Your recent searches, organised in one place.</p>
+        </div>
+
+        <div class="system-status">
+            <span class="status-dot"></span>
+            HISTORY ACTIVE
+        </div>
+    </div>
+
+    <div class="future-stat-grid">
+        <div class="future-stat-card">
+            <span>TOTAL SEARCHES</span>
+            <h2 id="searchHistoryCount">0</h2>
+            <p>Saved search records</p>
+        </div>
+    </div>
+
+    <div class="future-panel future-list-panel">
+        <div class="future-panel-heading">
+            <div>
+                <span class="future-label">SEARCH DATABASE</span>
+                <h2>Recent Searches</h2>
+            </div>
+
+            <button id="clearSearchHistory"
+                    class="future-secondary-button">
+                🗑 CLEAR HISTORY
+            </button>
+        </div>
+
+        <div id="searchHistoryList" class="future-item-list">
+            <p>No recent searches yet.</p>
+        </div>
+    </div>
+
+</section>
+
+<section class="study-planner-dashboard futuristic-dashboard"
+         id="studyPlannerDashboard"
+         style="display: none;">
+
+    <div class="future-header">
+        <div>
+            <p class="eyebrow">YOUR PERSONAL LEARNING SPACE</p>
+            <h1>Study Planner<span>.</span></h1>
+            <p>Organise your subjects, marks and study goals.</p>
+        </div>
+    </div>
+
+    <div class="future-stat-grid">
+
+        <div class="future-stat-card">
+            <span>TOTAL SUBJECTS</span>
+            <h2 id="totalSubjects">0</h2>
+        </div>
+
+        <div class="future-stat-card">
+            <span>MARKS RECORDED</span>
+            <h2 id="totalMarks">0</h2>
+        </div>
+
+        <div class="future-stat-card">
+            <span>STUDY PROGRESS</span>
+            <h2 id="studyProgress">0%</h2>
+        </div>
+
+    </div>
+    <!-- SUBJECT MANAGEMENT -->
+
+<div class="future-panel study-subject-panel">
+
+    <div class="future-header">
+        <div>
+            <p class="eyebrow">YOUR ACADEMIC RECORD</p>
+            <h2>My Subjects</h2>
+            <p>Add and manage your subjects.</p>
+        </div>
+    </div>
+
+    <div class="study-subject-form">
+
+        <input
+            type="text"
+            id="subjectName"
+            placeholder="Enter subject name"
+        >
+
+        <button id="addSubjectButton" class="future-primary-button">
+            + Add Subject
+        </button>
+
+    </div>
+
+    <div id="subjectList" class="future-memory-grid">
+        <p>No subjects added yet.</p>
+    
+    </div>
+
+</div>
+    <!-- STUDY MATERIALS MANAGEMENT -->
+
+<div class="future-panel study-materials-panel">
+
+    <div class="future-header">
+        <div>
+            <p class="eyebrow">YOUR LEARNING LIBRARY</p>
+            <h2>Study Materials</h2>
+            <p>Upload and organise your study documents.</p>
+        </div>
+    </div>
+
+    <div class="study-materials-form">
+
+        <select id="materialSubject">
+            <option value="">Select Subject</option>
+        </select>
+
+        <input
+            type="file"
+            id="materialFile"
+            accept=".pdf,.docx,.pptx,.txt"
+        >
+
+        <button
+            type="button"
+             id="uploadMaterialButton"
+            class="future-primary-button">
+    + Upload Material
+        </button>
+
+    </div>
+
+    <div id="materialsList" class="future-memory-grid">
+        <p>No study materials uploaded yet.</p>
+    </div>
+
+</div>
+
+<!-- MARKS MANAGEMENT -->
+
+<div class="future-panel study-marks-panel">
+
+    <div class="future-header">
+        <div>
+            <p class="eyebrow">YOUR ACADEMIC PERFORMANCE</p>
+            <h2>My Marks</h2>
+            <p>Record and manage your examination marks.</p>
+        </div>
+    </div>
+
+    <div class="study-marks-form">
+
+        <select id="marksSubject">
+            <option value="">Select Subject</option>
+        </select>
+
+        <input
+            type="text"
+            id="examName"
+            placeholder="Exam name (e.g. Internal 1)"
+        >
+
+        <input
+            type="number"
+            id="obtainedMarks"
+            placeholder="Obtained marks"
+            min="0"
+        >
+
+        <input
+            type="number"
+            id="totalMarksInput"
+            placeholder="Total marks"
+            min="1"
+        >
+
+        <button id="addMarksButton" class="future-primary-button">
+            + Add Marks
+        </button>
+
+    </div>
+
+    <div id="marksList" class="future-memory-grid">
+        <p>No marks recorded yet.</p>
+    </div>
+
+</div>
+
+</section>
+</main>
+
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
