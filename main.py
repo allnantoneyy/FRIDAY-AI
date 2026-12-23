@@ -1475,7 +1475,7 @@ f"Here are the user's saved memories: {memory_context}. "
 
                 gemini_url = (
                     "https://generativelanguage.googleapis.com/v1beta/"
-                    "models/gemini-3.8-flash:generateContent"
+                    "models/gemini-3.5-flash-lite:generateContent"
                 )
 
                 req = urllib.request.Request(
