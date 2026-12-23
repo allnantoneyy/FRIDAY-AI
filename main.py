@@ -1488,7 +1488,7 @@ f"Here are the user's saved memories: {memory_context}. "
                     method="POST"
                 )
 
-                with urllib.request.urlopen(req, timeout=120) as response:
+                with urllib.request.urlopen(req, timeout=300) as response:
                     result = json.loads(response.read().decode("utf-8"))
 
                 reply = "".join(
